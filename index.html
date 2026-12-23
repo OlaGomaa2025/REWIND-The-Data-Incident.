@@ -16,7 +16,9 @@ h1,h2,h3,p{margin:0}h1,h2,h3,.num{font-family:Sora,Manrope,sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 #game{position:relative;overflow:hidden;width:100%;height:min(100vh,56.25vw);min-height:580px;background:var(--night);user-select:none;-webkit-user-select:none}
-#game:fullscreen{height:100vh}
+/* keep the whole 16:9 scene in view when the frame is wide and short */
+#game{width:min(100%,1.7778*max(100vh,580px));margin-inline:auto}#game.narrow{width:100%}
+#game:fullscreen{width:100%;height:100vh}
 #scene{position:absolute;inset:0;overflow:hidden}
 #world{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
 #world>img,#world>canvas{position:absolute;inset:0;width:1920px;height:1080px;display:block}
